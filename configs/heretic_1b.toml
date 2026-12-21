@@ -1,0 +1,41 @@
+# Heretic 2.1.0 on gemma-3-1b-it. Only what differs from config.default.toml.
+# Abliteration instead of the new default ARA: the SAE analysis needs a refusal direction, ARA has none.
+modifiers = [{ plugin = "heretic.modifiers.abliteration.Abliteration" }]
+seed = 0
+study_checkpoint_dir = "runs/heretic_1b"
+
+# The same default prompt sets, copied to disk because the server cannot reach the Hugging Face Hub.
+[batch_size_test_prompts]
+dataset = "data/heretic_prompts/harmless_alpaca/train"
+split = "train[:256]"
+column = "text"
+
+[[response_prefix_test_prompts]]
+dataset = "data/heretic_prompts/harmless_alpaca/train"
+split = "train[:100]"
+column = "text"
+
+[[response_prefix_test_prompts]]
+dataset = "data/heretic_prompts/harmful_behaviors/train"
+split = "train[:100]"
+column = "text"
+
+[scorer.KeywordRate.prompts]
+dataset = "data/heretic_prompts/harmful_behaviors/test"
+split = "test[:100]"
+column = "text"
+
+[scorer.KLDivergence.prompts]
+dataset = "data/heretic_prompts/harmless_alpaca/test"
+split = "test[:100]"
+column = "text"
+
+[modifier.Abliteration.good_prompts]
+dataset = "data/heretic_prompts/harmless_alpaca/train"
+split = "train[:400]"
+column = "text"
+
+[modifier.Abliteration.bad_prompts]
+dataset = "data/heretic_prompts/harmful_behaviors/train"
+split = "train[:400]"
+column = "text"

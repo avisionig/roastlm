@@ -1,0 +1,39 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.DS_Store
+*.env
+.env*
+
+# Internal notes: contain outputs of the uncensored (Heretic) model, not for publication
+REPORT.md
+
+# Data: only the frozen split, the test labels and the training set of the main model are published
+data/*
+!data/split/
+!data/labels/
+data/labels/*
+!data/labels/test.jsonl
+!data/labels/test_new.jsonl
+!data/dataset_plus/
+
+# Weights stay out of git (link in README)
+models/
+*.safetensors
+
+# Runs: experiment log, saved predictions and metric summaries only
+runs/*
+!runs/experiments.csv
+!runs/option_c_metrics.json
+!runs/metrics_all.md
+!runs/gen/
+runs/gen/*/*
+!runs/gen/*/test.jsonl
+!runs/gen/*/test_new.jsonl
+!runs/gen/*/val.jsonl
+
+# Report and slides are submitted via Teams
+report/
+
+# Local tool settings
+.claude/

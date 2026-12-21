@@ -1,0 +1,5 @@
+Label a customer review and reply to it. Return only one JSON object on one line, no explanations, with these fields:
+"is_complaint": true if the review contains a complaint or dissatisfaction, otherwise false;
+"category": list of topics, one or more of: "delivery", "quality", "price", "service", "other";
+"target": list of who or what it is about, from: "courier", "seller", "product", "other";
+"reply": if it is a complaint, one short cheeky and absurd joke about the situation, without insulting the person; if it is not a complaint, one short polite sentence.
